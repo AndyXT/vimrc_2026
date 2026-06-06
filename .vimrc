@@ -95,8 +95,11 @@ augroup END
 " yegappan/lsp: ty for types/completion/goto, ruff for lint/format/code actions.
 " Both attach to python buffers; hover is disabled on ruff so K asks ty.
 let g:lspServers = [
-      \ #{name: 'rustlang',   filetype: ['rust'], path: 'rust-analyzer',   args: [], syncInit: v:true},
-      \ #{name: 'ty',   filetype: ['python'], path: 'ty',   args: ['server']},
+      \ #{name: 'clangd', filetype: ['c', 'cpp'], path: 'clangd',
+      \   args: ['--background-index'] },
+      \ #{name: 'rustlang', filetype: ['rust'], path: 'rust-analyzer', args: [],
+      \   syncInit: v:true},
+      \ #{name: 'ty', filetype: ['python'], path: 'ty', args: ['server']},
       \ #{name: 'ruff', filetype: ['python'], path: 'ruff', args: ['server'],
       \   features: #{hover: v:false}},
       \ ]
